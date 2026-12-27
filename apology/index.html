@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f2ec">
+<title>A little note for you</title>
+<style>
+:root{--ink:#3d3945;--muted:#827b86;--rose:#c77d83;--paper:#fffdf9;--line:#eadfe0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 10%,#f6e4e1,transparent 35%),radial-gradient(circle at 90% 80%,#e9e5f2,transparent 35%),#f8f5f0;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer}.wrap{width:min(760px,calc(100% - 28px));margin:0 auto;padding:44px 0 60px}.top{text-align:center;margin:0 auto 28px}.tiny{font:700 11px/1.5 system-ui;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}h1{font-size:clamp(34px,8vw,58px);font-weight:400;line-height:1.08;margin:12px 0}.intro{font:15px/1.8 system-ui;color:var(--muted);max-width:520px;margin:auto}
+.paper{background:#fffdf9ed;border:1px solid white;border-radius:24px;padding:clamp(22px,5vw,46px);box-shadow:0 18px 55px #55424b12;margin:18px 0;text-align:center}.envelope-button{border:0;background:none;padding:0;width:min(300px,90%);height:190px;margin:18px auto 8px;display:block;position:relative;perspective:800px}.env{position:absolute;inset:20px 0 0;background:#d9b9bb;border-radius:12px;box-shadow:0 12px 28px #61454a20}.front{position:absolute;inset:20px 0 0;background:#c98f95;clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);border-radius:12px}.flap{position:absolute;inset:20px 0 0;background:#e4c5c6;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s;z-index:3}.letter{position:absolute;z-index:2;left:7%;width:86%;bottom:14px;height:125px;background:#fffdf9;border-radius:8px;display:grid;place-items:center;color:#a76d75;font:14px system-ui;transition:transform .8s,bottom .8s;box-shadow:0 5px 15px #6c4c501c}.envelope-button.open .flap{transform:rotateX(180deg);z-index:0}.envelope-button.open .letter{transform:translateY(-90px);bottom:30px}.tap{font:13px system-ui;color:var(--muted)}
+.content{display:none;text-align:left;animation:fade .7s ease}.content.show{display:block}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}h2{font-size:clamp(24px,5vw,34px);font-weight:400;text-align:center;margin:0 0 22px}.message{font-size:17px;line-height:1.95;color:#57515a}.message p{margin:0 0 18px}.divider{text-align:center;color:#c58a90;letter-spacing:8px;margin:26px 0}.small-note{font:13px/1.8 system-ui;color:var(--muted);text-align:center}.end{text-align:center;font-size:19px;line-height:1.8;color:#6b5d68}.end strong{color:#b5747d;font-weight:400}.footer{text-align:center;font:12px system-ui;color:#99919a;margin-top:28px}
+@media(max-width:480px){.wrap{padding-top:30px}.paper{border-radius:20px}.message{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="tiny">A small note, from the heart</div><h1>For you, 🧿</h1><p class="intro">No big expectations. No pressure to respond. Just a few things I wanted to say gently.</p></header>
+<section class="paper" id="intro">
+<div class="tiny">Whenever you're ready</div>
+<button class="envelope-button" id="envelope" type="button" aria-label="Open the letter" onclick="openNote()"><span class="env"></span><span class="letter">A little note for you ✉</span><span class="front"></span><span class="flap"></span></button>
+<div class="tap">Tap the envelope to open</div>
+</section>
+<section class="paper content" id="note">
+<h2>Something I wanted to tell you</h2>
+<div class="message">
+<p>I don't really know the perfect way to put everything into words, but I didn't want to keep these thoughts inside forever.</p>
+<p>Kabhi-kabhi chhoti-chhoti baatein bhi dil pe lag jaati hain. Shayad main kuch baaton ko zaroorat se zyada feel kar leta hoon, aur phir chup-chaap khud ko samjhata rehta hoon.</p>
+<p>If anything I said or did ever hurt you, I'm genuinely sorry. It was never my intention to make things difficult for you.</p>
+<p>I understand that circumstances can be complicated, and I respect your space. I don't want this message to become another pressure or expectation.</p>
+</div>
+<div class="divider">✦ ✧ ✦</div>
+<div class="end">I just hope life is treating you kindly.<br><strong>Take care of yourself, always. 🧿</strong></div>
+<p class="small-note">You don't have to reply. I only wanted to say this once, with honesty and respect.</p>
+</section>
+<footer class="footer">Written with care. That's all. ♡</footer>
+</main>
+<script>
+function openNote(){const e=document.getElementById('envelope');e.classList.add('open');setTimeout(()=>document.getElementById('note').classList.add('show'),550);setTimeout(()=>document.getElementById('note').scrollIntoView({behavior:'smooth',block:'start'}),650)}
+</script>
+</body>
+</html>
